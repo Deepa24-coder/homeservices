@@ -52,3 +52,10 @@ Admin: approve/reject documents (ID proof approval = "verified"), suspend provid
 - Documents are stored in the database as base64 text (simple deploy, not ideal at scale; Supabase Storage would be the upgrade).
 - Booking expiry runs when pages load, not by a scheduled job.
 - Not penetration-tested. Use HTTPS and regular backups before real use.
+
+## Deploy with Docker (Render, Railway, any Docker host)
+A `Dockerfile` is included. Push these files to a GitHub repo (files at the repo root), create a Web Service from it on Render
+(Runtime: Docker) and add environment variables: DB_PASS (your Supabase database password), and, because these hosts usually
+have no IPv6, DB_HOST (aws-0-<region>.pooler.supabase.com), DB_PORT (5432) and DB_USER (postgres.ajkmrwukozvyxslhaxnn)
+from Supabase > Connect > Session pooler. Then open /install.php on your new link, create the admin and delete install.php
+(delete it from the repo and redeploy).

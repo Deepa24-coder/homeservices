@@ -7,13 +7,14 @@ define('SUPABASE_KEY', 'sb_publishable_xM8GDMGwBlNirhw1DnRh5A_vaqnb0iS');
 
 // ===== DATABASE CONNECTION (the ONLY value you must fill in is DB_PASS) =====
 // Supabase Dashboard > Project Settings > Database > Database password (or press "Reset database password").
-define('DB_PASS', '');
+// On Render/Railway you can instead set an environment variable named DB_PASS and leave this empty.
+define('DB_PASS', getenv('DB_PASS') ?: '');
 
 // Direct connection (works when your server/PC has IPv6):
-define('DB_HOST', 'db.' . explode('.', (string)parse_url(SUPABASE_URL, PHP_URL_HOST))[0] . '.supabase.co');
-define('DB_PORT', '5432');
+define('DB_HOST', getenv('DB_HOST') ?: 'db.' . explode('.', (string)parse_url(SUPABASE_URL, PHP_URL_HOST))[0] . '.supabase.co');
+define('DB_PORT', getenv('DB_PORT') ?: '5432');
 define('DB_NAME', 'postgres');
-define('DB_USER', 'postgres');
+define('DB_USER', getenv('DB_USER') ?: 'postgres');
 // If the connection fails with "could not translate host name" or "Network is unreachable" (no IPv6),
 // use the Session pooler instead. Dashboard > Connect > "Session pooler" shows the exact values. Replace the 3 lines above with:
 //   DB_HOST = 'aws-0-<your-region>.pooler.supabase.com'   DB_PORT = '5432'   DB_USER = 'postgres.ajkmrwukozvyxslhaxnn'
