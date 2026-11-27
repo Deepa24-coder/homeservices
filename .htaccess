@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(config\.php|inc_.*\.php|schema\.sql|README\.md|\.htaccess)$">
+    Require all denied
+</FilesMatch>
